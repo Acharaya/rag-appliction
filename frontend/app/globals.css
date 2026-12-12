@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fbf9f5;
+  --foreground: #181d1a;
+  --sidebar: #f3f0e9;
+  --accent: #113c2d;
+  --highlight: #f6df6c;
+}
+
+.dark {
+  --background: #101513;
+  --foreground: #f2efe9;
+  --sidebar: #0b0f0d;
+  --accent: #1c5f48;
+  --highlight: #d4b945;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: "Newsreader", "Lora", Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* Custom subtle warm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 125, 117, 0.28);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(154, 163, 157, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 60, 45, 0.45);
+}
+
+/* Streaming blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.streaming-cursor::after {
+  content: "▋";
+  margin-left: 2px;
+  color: #113c2d;
+  animation: blink 0.8s infinite;
+}
+
+.dark .streaming-cursor::after {
+  color: #f6df6c;
+}
